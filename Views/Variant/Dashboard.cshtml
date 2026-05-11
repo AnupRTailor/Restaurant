@@ -1,0 +1,53 @@
+@model List<Variant>
+
+<h2>Variant Dashboard</h2>
+
+<a href="/Variant/AddVariant" class="btn btn-primary"> 
+    + Add Variant
+</a>
+
+<br /><br />
+
+<table border="1"
+       cellpadding="10"
+       width="25%">
+
+    <thead>
+        <tr>
+            @* <th>ID</th> *@
+            <th>Variant Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    @foreach(var item in Model)
+    {
+        <tr>
+            @* <td>@item.Id</td> *@
+            <td>@item.VariantName</td>
+            <td><button onclick="deleteVariant(@item.Id)" class="btn btn-danger"> Delete</button>
+            </td>
+        </tr>
+    }
+    </tbody>
+
+</table>
+
+<script>
+function deleteVariant(id)
+{
+    if(confirm(
+        "Are you sure you want to delete this variant?"))
+    {
+        window.location.href =
+            "/Variant/Delete/" + id;
+    }
+}
+</script>
+<br>
+
+<a href="/Product/Dashboard" class="btn btn-secondary">
+    Product Dashboard
+</a></>

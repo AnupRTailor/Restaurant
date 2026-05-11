@@ -1,0 +1,166 @@
+@model Product
+
+@if(Model == null)
+{
+    <h2>Product Not Found</h2>
+    return;
+}
+
+<h2>Edit Product</h2>
+
+<form method="post"
+      enctype="multipart/form-data">
+
+    <!-- IMPORTANT HIDDEN FIELDS -->
+
+    <input type="hidden"
+           name="Id"
+           value="@Model.Id" />
+
+    <input type="hidden"
+           name="RestaurantId"
+           value="@Model.RestaurantId" />
+
+    <input type="hidden"
+           name="IsDeleted"
+           value="@Model.IsDeleted" />
+
+    <input type="hidden"
+           name="IsAvailable"
+           value="@Model.IsAvailable" />
+
+    <input type="hidden"
+           name="ProductImages"
+           value="@Model.ProductImages" />
+
+    <!-- PRODUCT NAME -->
+
+    <label>Product Name</label>
+    <br />
+
+    <input type="text"
+           name="Name"
+           value="@Model.Name"
+           style="width:150px;" />
+
+    <br /><br />
+
+    <!-- DESCRIPTION -->
+
+    <label>Description</label>
+    <br />
+
+    <textarea name="Description"
+              rows="2"
+              cols="50">@Model.Description</textarea>
+
+    <br /><br />
+
+    <!-- PRICE -->
+
+    <label>Price</label>
+    <br />
+
+    <input type="number"
+           step="0.01"
+           name="Price"
+           value="@Model.Price" />
+
+    <br /><br />
+
+    <!-- DISCOUNT PRICE -->
+
+    <label>Discount Price</label>
+    <br />
+
+    <input type="number"
+           step="0.01"
+           name="DiscountPrice"
+           value="@Model.DiscountPrice" />
+
+    <br /><br />
+
+    <!-- PREPARATION TIME -->
+
+    <label>Preparation Time (Minutes)</label>
+    <br />
+
+    <input type="number"
+           name="PreparationTime"
+           value="@Model.PreparationTime" />
+
+    <br /><br />
+
+    <!-- FOOD TYPE -->
+
+    <label>Food Type</label>
+    <br />
+
+    <select name="FoodType">
+
+        @if(Model.FoodType == "Veg")
+        {
+            <option value="Veg" selected>
+                Veg
+            </option>
+
+            <option value="Non-Veg">
+                Non-Veg
+            </option>
+        }
+        else
+        {
+            <option value="Veg">
+                Veg
+            </option>
+
+            <option value="Non-Veg" selected>
+                Non-Veg
+            </option>
+        }
+
+    </select>
+
+    <br /><br />
+
+    <label>Current Image</label>
+
+    <br /><br />
+
+    @if(!string.IsNullOrEmpty(Model.ProductImages))
+    {
+        var firstImage =
+            Model.ProductImages.Split(',')[0];
+
+        <img src="@firstImage"
+             width="120"
+             height="120"
+             style="border:1px solid #ccc;
+                    padding:5px;" />
+    }
+
+    <br /><br />
+
+    <!-- CHANGE IMAGE -->
+
+    <label>Change Image</label>
+    <br />
+
+    <input type="file"
+           name="ImageFile" />
+
+    <br /><br />
+
+    <!-- BUTTON -->
+
+    <button type="submit"
+            class="btn btn-primary">
+        Update Product
+    </button>
+
+    <a href="/Product/Dashboard"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</form>

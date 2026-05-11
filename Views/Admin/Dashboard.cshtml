@@ -1,0 +1,94 @@
+@model MVC.Models.AdminDashboardViewModel
+
+<h2>Welcome @ViewBag.FullName</h2>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<a href="/Product/Dashboard" class="btn btn-primary">Product Dashboard</a>
+
+<div class="container mt-2">
+
+    <h3>Admin Dashboard</h3>
+
+    <div class="row mt-4">
+        @* <div class="col-md-3">
+                <h5>Total Restaurants</h5>
+                <h2>@Model.TotalRestaurants</h2>
+        </div> *@
+
+        <div class="col-md-3">
+                <h5>Total Orders</h5>
+                <h2>@Model.TotalOrders</h2>
+        </div>
+
+        <div class="col-md-3">
+                <h5>Revenue</h5>
+                <h2>₹ @Model.Revenue</h2>
+        </div>
+
+        <div class="col-md-3">
+                <h5>Today's Orders</h5>
+                <h2>@Model.TodayOrders</h2>
+        </div>
+
+    </div>
+
+
+    <div class="row mt-5">
+        <div class="col-md-6">
+                <h4>Orders by Day</h4>
+                <canvas id="ordersChart"></canvas>
+        </div>
+
+
+        <div class="col-md-6">
+                <h4>Revenue by Month</h4>
+                <canvas id="revenueChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    var ordersChart = new Chart(
+        document.getElementById('ordersChart'),
+        {
+            type: 'bar',
+
+            data:
+            {
+                labels:
+                    @Html.Raw(
+                        Json.Serialize(Model.OrderDays)
+                    ),
+
+                datasets:
+                [{
+                    label: 'Orders',
+
+                    data:
+                        @Html.Raw(
+                            Json.Serialize(Model.OrderCounts)
+                        ),
+                }]
+            }
+        });
+
+
+    var revenueChart = new Chart(
+        document.getElementById('revenueChart'),
+        {
+            type: 'line',
+            data:
+            {
+                labels: @Html.Raw(Json.Serialize(Model.RevenueMonths)),
+
+                datasets:
+                [{
+                    label: 'Revenue',
+                    data: @Html.Raw(Json.Serialize(Model.RevenueAmounts)),
+                }]
+            }
+        });
+
+</script>

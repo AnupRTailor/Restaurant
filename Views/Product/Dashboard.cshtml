@@ -1,0 +1,125 @@
+@model List<Product>
+
+@{
+    ViewData["Title"] = "Product Dashboard";
+}
+
+<h2>Welcome @ViewBag.FullName</h2> 
+
+<h3>Product Dashboard</h3>
+
+<a href="/Product/AddProduct" class="btn btn-primary"> + Add Product </a>          |
+<a href="/Order/Dashboard" class="btn btn-primary"> Order Management </a>          |
+<a href="/Category/Dashboard" class="btn btn-success"> Category Management </a>    |
+<a href="/Variant/Dashboard" class="btn btn-warning"> Variant Management </a>      |
+<a href="/Admin/Dashboard" class="btn btn-secondary">Admin Dashboard</a>           |
+<a href="/Account/Logout" class="btn btn-danger"> Logout </a>
+
+<br /><br />
+
+<table border="1" width="100%" cellpadding="10" cellspacing="0">
+
+        <thead style="background-color:#f2f2f2;">
+
+            <tr>
+                <th>Images</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Discount Price</th>
+                <th>Preparation Time</th>
+                <th>Food Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+    <tbody>
+
+    @foreach(var item in Model)
+    {
+        <tr>
+            <td>
+
+                @{
+                    var images =
+                        item.ProductImages?.Split(',');
+                }
+
+                @if(images != null)
+                {
+                    foreach(var img in images)
+                    {
+                        <img src="@img"
+                             width="60"
+                             height="60"
+                             style="margin-right:5px;
+                                    border-radius:5px;
+                                    border:1px solid #ccc;" />
+                    }
+                }
+
+            </td>
+            <td> @item.Name</td>
+            <td> @item.Description </td>
+            <td> ₹ @item.Price </td>
+            <td> ₹ @item.DiscountPrice</td>
+            <td> @item.PreparationTime Min</td>
+            <td>
+                @if(item.FoodType == "Veg")
+                {
+                    <span style="color:green;"> Veg 🥗</span>
+                }
+                else
+                {
+                    <span style="color:red;"> Non-Veg 🍗</span>
+                }
+            </td>
+            <td>
+
+                @if(item.IsAvailable)
+                {
+                    <span style="color:green;">Available 🟢 </span>
+                }
+                else
+                {
+                    <span style="color:red;"> Unavailable 🔴 </span>
+                }
+
+            </td>
+          
+            <td>
+
+                @if (item.IsAvailable)
+                    {       <a href="/Product/EditProduct/@item.Id" class="btn btn-primary"> Edit </a> }
+                    else
+                    {       <button class="btn btn-secondary" disabled> Edit </button> } 
+
+                |
+
+                <a href="/Product/ToggleStatus/@item.Id" class="btn btn-secondary"> Toggle </a> |
+                <button onclick="deleteProduct(@item.Id)"class = "btn btn-danger"> Delete </button>
+
+            </td>
+
+        </tr>
+    }
+
+    </tbody>
+
+</table>
+
+<br />
+
+<script>
+
+function deleteProduct(id)
+{
+    if(confirm("Are you sure you want to delete this product?"))
+    {
+        window.location.href =
+            "/Product/Delete/" + id;
+    }
+}
+
+</script>

@@ -1,0 +1,89 @@
+@model List<Restaurant>
+
+@{
+    ViewData["Title"] = "Restaurant Dashboard";
+}
+
+<h2>Restaurant Dashboard</h2>
+
+<a href="/Restaurant/AddRestaurant" class="btn btn-primary">+ Add Restaurant</a>      |
+<a href="/Admin/Dashboard1" class="btn btn-secondary">Admin Dashboard</a>    |
+<a href="/Account/Logout" class="btn btn-danger">Logout</a>
+
+<br /><br />
+
+<br />
+
+<table border="1" width="100%" cellpadding="10">
+    <thead style="background-color:#f2f2f2;">
+        <tr>
+            <th>Logo</th>
+            <th>Banner</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Country</th>
+            <th>Currency</th>
+            <th>Tax %</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    <img src="@("/images/" + item.RestaurantLogo)" width="60" height="60" />
+                </td>
+
+                <td>
+                    <img src="@("/images/" + item.BannerImage)" width="60" height="60" />
+                </td>
+
+                <td>@item.RestaurantName</td>
+                <td>@item.ContactEmail</td>
+                <td>@item.MobileNumber</td>
+                <td>@item.Country</td>
+                <td>@item.Currency</td>
+                <td>@item.TaxPercentage %</td>
+
+                <td>
+                    @if (item.IsActive)
+                    {
+                        <span style="color:green;">Active 🟢</span>
+                    }
+                    else
+                    {
+                        <span style="color:red;">Inactive 🔴</span>
+                    }
+                </td>
+
+                <td>
+                    @if (item.IsActive)
+                    {       <a href="/Restaurant/EditRestaurant/@item.Id" class="btn btn-primary"> Edit </a> }
+                    else
+                    {       <button class="btn btn-secondary" disabled> Edit </button> }                 |
+
+                    <a href="/Restaurant/ToggleStatus/@item.Id" class="btn btn-primary"> Toggle </a>     |
+
+                    <button onclick="deleteRestaurant(@item.Id)" class="btn btn-danger"> Delete </button>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>
+
+<br />
+
+
+<script>
+    function deleteRestaurant(id) {
+        if (confirm("Are you sure you want to delete this restaurant?")) {
+            window.location.href = "/Restaurant/Delete/" + id;
+        }
+    }
+</script>

@@ -1,0 +1,74 @@
+@model Product
+
+<h2>Add Product</h2>
+
+<a href="/Product/Dashboard" class="btn btn-secondary">
+    Back to Dashboard</a>
+
+<form method="post"
+      enctype="multipart/form-data">
+
+    <label>Name</label>
+    <br />
+
+    <input type="text" name="Name" />
+
+    <br /><br />
+
+    <label>Description</label>
+    <br />
+
+    <textarea name="Description" rows="2" cols="50"></textarea>
+
+    <br /><br />
+
+    <label>Price</label>
+    <br />
+
+    <input type="number"
+           step="0.01"
+           name="Price" />
+
+    <br /><br />
+
+    <label>Discount Price</label>
+    <br />
+
+    <input type="number"
+           step="0.01"
+           name="DiscountPrice" />
+
+    <br /><br />
+
+    <label>Preparation Time</label>
+    <br />
+
+    <input type="number"
+           name="PreparationTime" />
+
+    <br /><br />
+
+    <label>Food Type</label>
+    <br />
+
+    <select name="FoodType">
+        <option value="Veg">Veg</option>
+        <option value="Non-Veg">Non-Veg</option>
+    </select>
+
+    <br /><br />
+
+    <label>Product Images</label>
+    <br />
+
+    <input type="file"
+           name="ImageFiles"
+           multiple />
+
+    <br /><br />
+
+    <button type="submit" class="btn btn-primary">
+        Add Product
+    </button>
+
+</form>

@@ -1,0 +1,32 @@
+@model MVC.Models.Order
+
+<h2>Add Order</h2>
+
+<form method="post">
+
+    <div>
+        <label>Order Name</label>
+        <input asp-for="OrderName" class="form-control" />
+    </div>
+
+    <div>
+        <label>Order Price</label>
+        <input asp-for="OrderPrice" class="form-control" />
+    </div>
+
+    <div>
+        <label>Tax Charge</label>
+        <input asp-for="TaxCharge" class="form-control" />
+    </div>
+
+    <div>
+        <label>Delivery Charge</label>
+        <input asp-for="DeliveryCharge" class="form-control" />
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary"> Add Order </button>
+    <a href="/Order/Dashboard" class="btn btn-secondary"> Back </a>
+
+</form>

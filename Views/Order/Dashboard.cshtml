@@ -1,0 +1,53 @@
+@model List<MVC.Models.Order>
+
+<h2>Order Dashboard</h2>
+
+<a href="/Order/AddOrder" class="btn btn-primary"> + Add Order </a>   
+<a href="/Product/Dashboard" class="btn btn-secondary"> Product Dashboard </a>
+
+
+<table class="table table-bordered mt-3">
+
+    <tr>
+        @* <th>ID</th> *@
+        <th>Name</th>
+        <th>Price</th>
+        <th>Tax</th>
+        <th>Delivery</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach(var item in Model)
+    {
+        <tr>
+            @* <td>@item.OrderId</td> *@
+            <td>@item.OrderName</td>
+            <td>@item.OrderPrice</td>
+            <td>@item.TaxCharge</td>
+            <td>@item.DeliveryCharge</td>
+            <td>@item.TotalCharge</td>
+            <td>@item.OrderStatus</td>
+
+            <td>
+
+                @if(item.OrderStatus != "Completed")
+                {
+                    <a asp-action="EditOrder" asp-route-id="@item.OrderId" class="btn btn-warning"> Edit </a>
+                    <a asp-action="DeleteOrder" asp-route-id="@item.OrderId" class="btn btn-danger"> Delete </a>
+                    <a asp-action="ChangeStatus" asp-route-id="@item.OrderId" class="btn btn-success"> Status Change </a>
+                }
+                else
+                {
+                    <button class="btn btn-secondary" disabled>
+                        Completed
+                    </button>
+                }
+
+            </td>
+
+        </tr>
+    }
+
+</table>

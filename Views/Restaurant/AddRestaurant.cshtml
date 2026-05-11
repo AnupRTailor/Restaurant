@@ -1,0 +1,52 @@
+@model Restaurant
+
+@{
+    ViewData["Title"] = "Add Restaurant";
+}
+
+<h2>Add Restaurant</h2>
+
+<form method="post">
+
+    <label>Restaurant Name</label>
+    <input type="text" name="RestaurantName" required />
+    <br />
+
+    <label>Slug</label>
+    <input type="text" name="Slug" />
+    <br />
+
+    <label>Email</label>
+    <input type="email" name="ContactEmail" />
+    <br />
+
+    <label>Mobile</label>
+    <input type="text" name="MobileNumber" />
+    <br />
+
+    <label>Country</label>
+    <input type="text" name="Country" />
+    <br />
+
+    <label>Currency</label>
+    <input type="text" name="Currency" />
+    <br />
+
+    <label>Tax Percentage</label>
+    <input type="number" step="0.01" name="TaxPercentage" />
+    <br />
+
+    <label>Delivery Radius</label>
+    <input type="number" step="0.1" name="DeliveryRadius" />
+    <br />
+
+    <label>Restaurant Logo URL</label>
+    <input type="file" name="RestaurantLogo" />
+    <br />
+
+    <label>Banner Image URL</label>
+    <input type="file" name="BannerImage" />
+    <br /><br />
+
+    <button type="submit">Save</button>
+</form>

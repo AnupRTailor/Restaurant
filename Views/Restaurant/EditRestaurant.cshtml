@@ -1,0 +1,88 @@
+@model Restaurant
+
+@{
+    ViewData["Title"] = "Edit Restaurant";
+}
+
+<h2>Edit Restaurant</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <!-- Hidden old image paths -->
+    <input type="hidden" name="RestaurantLogo" value="@Model.RestaurantLogo" />
+    <input type="hidden" name="BannerImage" value="@Model.BannerImage" />
+
+    <label>Restaurant Name</label>
+    <input type="text" name="RestaurantName" value="@Model.RestaurantName" />
+    <br />
+
+    <label>Slug</label>
+    <input type="text" name="Slug" value="@Model.Slug" />
+    <br />
+
+    <label>Email</label>
+    <input type="email" name="ContactEmail" value="@Model.ContactEmail" />
+    <br />
+
+    <label>Mobile</label>
+    <input type="text" name="MobileNumber" value="@Model.MobileNumber" />
+    <br />
+
+    <label>Country</label>
+    <input type="text" name="Country" value="@Model.Country" />
+    <br />
+
+    <label>Currency</label>
+    <input type="text" name="Currency" value="@Model.Currency" />
+    <br />
+
+    <label>Tax Percentage</label>
+    <input type="number" step="0.01" name="TaxPercentage" value="@Model.TaxPercentage" />
+    <br />
+
+    <label>Delivery Radius</label>
+    <input type="number" step="0.1" name="DeliveryRadius" value="@Model.DeliveryRadius" />
+    <br /><br />
+
+    <!-- CURRENT LOGO -->
+    <label>Current Logo</label><br />
+
+    @if (!string.IsNullOrEmpty(Model.RestaurantLogo))
+    {
+        <img src="/images/@Model.RestaurantLogo"
+            width="60"
+            height="60" />
+    }
+
+    <br />
+
+    <!-- NEW LOGO -->
+    <label>Change Logo</label>
+    <input type="file" name="LogoFile" />
+
+    <br /><br />
+
+    <!-- CURRENT BANNER -->
+    <label>Current Banner</label><br />
+
+    @if (!string.IsNullOrEmpty(Model.BannerImage))
+    {
+        <img src="/images/@Model.BannerImage"
+            width="60"
+            height="60" />
+    }
+
+    <br />
+
+    <!-- NEW BANNER -->
+    <label>Change Banner</label>
+    <input type="file" name="BannerFile" />
+
+    <br /><br />
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="/Restaurant/Dashboard" class="btn btn-secondary"> Back to Dashboard</a>
+
+</form>
