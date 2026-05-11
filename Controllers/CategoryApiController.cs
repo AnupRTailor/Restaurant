@@ -16,17 +16,17 @@ using MVC.Repo;
         }
 
         [HttpGet]
-        public IActionResult GetAll()
+        public IActionResult GetAll(int restaurantId)
         {
-            int? restaurantId = HttpContext.Session.GetInt32("RestaurantId");
-            var data = _repo.GetAll(restaurantId.Value);
+            var data = _repo.GetAll(restaurantId);
+
             return Ok(data);
         }
 
         [HttpPost]
         public IActionResult Add(Category model)
         {
-            model.RestaurantId = HttpContext.Session.GetInt32("RestaurantId").Value;
+            model.RestaurantId = HttpContext.Session.GetInt32("Id").Value;
             _repo.Add(model);
 
             return Ok("Category Added Successfully");

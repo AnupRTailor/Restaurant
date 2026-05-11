@@ -17,10 +17,9 @@ using MVC.Repo;
 
         // GET ALL PRODUCTS
         [HttpGet]
-        public IActionResult GetAll()
+         public IActionResult GetAll(int restaurantId)
         {
-            int? restaurantId = HttpContext.Session.GetInt32("RestaurantId");
-            var data = _repo.GetAll(restaurantId.Value);
+            var data = _repo.GetAll(restaurantId);
 
             return Ok(data);
         }

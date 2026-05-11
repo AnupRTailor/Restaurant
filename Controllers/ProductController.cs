@@ -27,6 +27,7 @@ namespace MVC.Controllers
             return View(data);
         }
 
+
         public IActionResult AddProduct()
         {
             return View();
